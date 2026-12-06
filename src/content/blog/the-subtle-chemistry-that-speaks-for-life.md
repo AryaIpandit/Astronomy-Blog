@@ -5,10 +5,6 @@ pubDate: '18 Oct, 2025'
 image: '/BlogImages/Metabolic-Fractionation/mf.png'
 ---
 
-![Main](/BlogImages/Metabolic-Fractionation/mf.png)
-
-# The Subtle Chemistry That Speaks for Life
-
 When we think about life leaving traces behind, we usually imagine fossils, bones, or maybe chemical residues. But life also leaves something subtler, a kind of atomic accent. This accent comes from the way living organisms handle isotopes, the slightly different versions of the same element.
 
 At first glance, isotopes don’t seem like a big deal. Carbon is carbon, right? But here’s the twist: carbon can come as $^{12}C$ or $^{13}C$, nitrogen as $^{14}N$ or $^{15}N$, sulphur as $^{32}S$ or $^{34}S$. The only difference is the number of neutrons in the nucleus. That tiny difference changes the atom’s mass, and mass changes how bonds vibrate and break. Suddenly, the “same” element isn’t treated equally in chemical reactions.
@@ -25,9 +21,9 @@ Scientists capture this difference using δ‑notation. For example, organic mat
 
 When scientists talk about isotope ratios, they don’t just say “this sample has more $^{12}C$ than $^{13}C$.” Instead, they use **δ‑notation (delta notation)**, which is a way of expressing how different a sample is compared to a standard reference. The formula looks like this:
 
-<img src="/BlogImages/Metabolic-Fractionation/light.png" class="theme-img" alt="Theme image" style="display:block; margin:1.5rem auto; width:60%; max-width:500px;">
+![](/BlogImages/Metabolic-Fractionation/dark.png)
 
-The result is given in **per mil (‰)**, which just means “parts per thousand.” A negative δ${13}$C ≈ –25‰, that tells us it’s significantly lighter than the inorganic carbon it came from.
+The result is given in **per mil (‰)**, which just means “parts per thousand.” A negative δ$^{13}$C ≈ –25‰, that tells us it’s significantly lighter than the inorganic carbon it came from.
 
 This system is powerful because it compresses tiny differences in isotope ratios, differences of less than 1%, into numbers that are easy to compare. Without δ‑notation, it would be almost impossible to see the biological signal hidden in the raw ratios.
 ## How It Shows Up in Cycles

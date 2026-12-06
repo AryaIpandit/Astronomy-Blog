@@ -5,8 +5,6 @@ pubDate: '10 Oct, 2025'
 image: '/BlogImages/Gas-Chromatography/gas-chromatography.png'
 ---
 
-![Main](/BlogImages/Gas-Chromatography/gas-chromatography.png)
-
 Okay, picture this: you scoop up a handful of Martian soil. To your eyes, it’s just reddish dust. But hidden inside could be the chemical whispers of life. The problem? Those whispers are buried in a noisy crowd of other molecules. So how do scientists get them to speak up?
 
 They use a trick that basically makes molecules run a race. Each one lines up, dashes down a pathway, and crosses the finish line at its own pace. By watching who shows up when, scientists can figure out what’s in the mix. This isn’t just a lab thing, the same setup has actually flown on spacecraft to sniff out alien soils and atmospheres.

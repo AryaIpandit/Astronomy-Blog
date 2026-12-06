@@ -8,21 +8,13 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage, image } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, image, imageCredit } = Astro.props;
 const bannerImage = heroImage || image;
 ---
 
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} />
-
-		<link
-			rel="stylesheet"
-			href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
-			integrity="sha384-CiYdTzBNyKf3Vgq7wG3HGr9K3bPjB2rYv2n8xkLwV2qQqvFz8qkL2T1vG3kPZVfZ"
-			crossorigin="anonymous"
-		/>
-
 		<style>
 			html, body {
   				background: var(--bg);
@@ -128,6 +120,19 @@ const bannerImage = heroImage || image;
 				transition: width 0.15s ease-out;
 				box-shadow: 0 0 8px var(--accent);
 			}
+
+			.hero-figure {
+				margin: 0;
+			}
+
+			.hero-caption {
+				margin-top: 0.65rem;
+				font-size: 0.82rem;
+				text-align: center;
+				color: var(--date-color, #94a3b8);
+				letter-spacing: 0.02em;
+				font-style: italic;
+			}
 		</style>
 	</head>
 
@@ -138,23 +143,28 @@ const bannerImage = heroImage || image;
 			<article>
 				<div class="hero-image">
 					{bannerImage && (
-						typeof bannerImage === 'string' ? (
-						<img
+						<figure class="hero-figure">
+						{typeof bannerImage === 'string' ? (
+							<img
 							width={1020}
 							height={510}
 							src={bannerImage}
 							alt={title}
 							transition:name={`post-img-${title}`}
-						/>
+							/>
 						) : (
-						<Image
+							<Image
 							width={1020}
 							height={510}
 							src={bannerImage}
 							alt={title}
 							transition:name={`post-img-${title}`}
-						/>
-						)
+							/>
+						)}
+						{imageCredit && (
+							<figcaption class="hero-caption">{imageCredit}</figcaption>
+						)}
+						</figure>
 					)}
 				</div>
 				<div class="prose">
@@ -177,21 +187,21 @@ const bannerImage = heroImage || image;
 			</article>
 		</main>
 		<Footer />
-		<script>
+		<script is:inline>
 			window.MathJax = {
 				tex: {
-					inlineMath: [['$', '$'], ['\\(', '\\)']],
-					displayMath: [['$$','$$'], ['\\[','\\]']],
-					processEscapes: true
+				inlineMath: [['$', '$'], ['\\(', '\\)']],
+				displayMath: [['$$', '$$'], ['\\[', '\\]']],
+				processEscapes: true
 				},
 				svg: { fontCache: 'global' }
 			};
 		</script>
-		<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+		<script is:inline id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 		<script>
-			document.addEventListener("astro:after-swap", () => {
+			document.addEventListener("astro:page-load", () => {
 				if (window.MathJax && window.MathJax.typesetPromise) {
-					window.MathJax.typesetPromise();
+				window.MathJax.typesetPromise();
 				}
 			});
 		</script>
