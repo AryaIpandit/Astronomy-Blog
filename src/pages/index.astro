@@ -12,15 +12,15 @@ import RecentPosts from '../components/RecentPosts.astro';
     <BaseHead title="The Galactic Gateway" description={SITE_DESCRIPTION} />
   </head>
   <script>
-  	window.addEventListener("load", () => {
-    	const loader = document.getElementById("nova-loader");
-    	if (loader) {
-      		loader.style.opacity = "0";
-      		loader.style.transition = "opacity 0.5s ease";
-      		setTimeout(() => loader.remove(), 500);
-    	}
-  	});
-  </script>
+	document.addEventListener("astro:page-load", () => {
+		const loader = document.getElementById("nova-loader");
+		if (loader) {
+		loader.style.opacity = "0";
+		loader.style.transition = "opacity 0.25s ease";
+		setTimeout(() => loader.remove(), 250);
+		}
+	});
+</script>
   <body>
 	<div id="comet-trail"></div>
 	<div id="nova-loader">

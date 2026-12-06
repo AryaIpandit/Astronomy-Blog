@@ -8,7 +8,8 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, image } = Astro.props;
+const bannerImage = heroImage || image;
 ---
 
 <html lang="en">
@@ -33,18 +34,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				margin: 0;
 			}
 
-			#nova-loader {
-  				position: fixed;
-  				top: 0;
-  				left: 0;
-  				width: 100%;
-  				height: 100%;
-  				background: black;
-  				display: flex;
-  				align-items: center;
-  				justify-content: center;
-  				z-index: 9999;
-			}
+
 
 			.nova-core {
   				width: 40px;
@@ -75,12 +65,20 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
 			.hero-image {
 				width: 100%;
+				max-width: 960px;
+				margin: 0 auto 1.5rem auto;
+				padding: 0 1rem;
 			}
+
 			.hero-image img {
 				display: block;
+				width: 100%;
+				max-height: 460px;
+				object-fit: cover;
 				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--shadow);
+				border-radius: 16px;
+				border: 1px solid rgba(0, 245, 255, 0.35);
+				box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(139, 92, 246, 0.15);
 			}
 			.prose {
 				width: 720px;
@@ -134,26 +132,30 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 	</head>
 
 	<body>
-		<div id="nova-loader">
-  			<div class="nova-core"></div>
-  			<div class="nova-trail"></div>
-		</div>
-		<script>
-  			window.addEventListener("load", () => {
-    			const loader = document.getElementById("nova-loader");
-    			if (loader) {
-      				loader.style.opacity = "0";
-      				loader.style.transition = "opacity 0.5s ease";
-      				setTimeout(() => loader.remove(), 500);
-    			}
-  			});
-		</script>
 		<Header />
 		<main>
 			<div id="progress-bar"></div>
 			<article>
 				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+					{bannerImage && (
+						typeof bannerImage === 'string' ? (
+						<img
+							width={1020}
+							height={510}
+							src={bannerImage}
+							alt={title}
+							transition:name={`post-img-${title}`}
+						/>
+						) : (
+						<Image
+							width={1020}
+							height={510}
+							src={bannerImage}
+							alt={title}
+							transition:name={`post-img-${title}`}
+						/>
+						)
+					)}
 				</div>
 				<div class="prose">
 					<div class="title">

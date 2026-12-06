@@ -50,107 +50,109 @@ const currentPath = pathname.slice(1);
 <canvas id="warp-canvas" class="warp-canvas" aria-hidden="true"></canvas>
 
 <script>
-  const subBtn = document.getElementById('scroll-subscribe-btn');
-  subBtn?.addEventListener('click', () => {
-    const footer = document.getElementById('newsletter') || document.querySelector('footer');
-    footer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  document.addEventListener('astro:page-load', () => {
+    const subBtn = document.getElementById('scroll-subscribe-btn');
+    subBtn?.addEventListener('click', () => {
+      const footer = document.getElementById('newsletter') || document.querySelector('footer');
+      footer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
-  const warpBtn = document.getElementById('warp-btn');
-  const canvas = document.getElementById('warp-canvas') as HTMLCanvasElement | null;
+    const warpBtn = document.getElementById('warp-btn');
+    const canvas = document.getElementById('warp-canvas') as HTMLCanvasElement | null;
 
-  warpBtn?.addEventListener('click', () => {
-    const urls = JSON.parse(warpBtn.getAttribute('data-posts') || '[]');
-    if (!urls.length) return;
+    warpBtn?.addEventListener('click', () => {
+      const urls = JSON.parse(warpBtn.getAttribute('data-posts') || '[]');
+      if (!urls.length) return;
 
-    const available = urls.filter((u: string) => u !== window.location.pathname);
-    const pool = available.length ? available : urls;
-    const randomUrl = pool[Math.floor(Math.random() * pool.length)];
+      const available = urls.filter((u: string) => u !== window.location.pathname);
+      const pool = available.length ? available : urls;
+      const randomUrl = pool[Math.floor(Math.random() * pool.length)];
 
-    document.documentElement.classList.add('warping-active');
+      document.documentElement.classList.add('warping-active');
 
-    if (canvas) {
-      canvas.classList.add('active');
-      const ctx = canvas.getContext('2d');
-      let w = (canvas.width = window.innerWidth);
-      let h = (canvas.height = window.innerHeight);
-      const cx = w / 2;
-      const cy = h / 2;
+      if (canvas) {
+        canvas.classList.add('active');
+        const ctx = canvas.getContext('2d');
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+        const cx = w / 2;
+        const cy = h / 2;
 
-      const palette = ['#00f5ff', '#8b5cf6', '#c084fc', '#38bdf8', '#ffffff'];
-      const stars = Array.from({ length: 260 }, () => ({
-        x: (Math.random() - 0.5) * w * 2,
-        y: (Math.random() - 0.5) * h * 2,
-        z: Math.random() * w,
-        pz: 0,
-        color: palette[Math.floor(Math.random() * palette.length)],
-      }));
-      stars.forEach((s) => (s.pz = s.z));
+        const palette = ['#00f5ff', '#8b5cf6', '#c084fc', '#38bdf8', '#ffffff'];
+        const stars = Array.from({ length: 260 }, () => ({
+          x: (Math.random() - 0.5) * w * 2,
+          y: (Math.random() - 0.5) * h * 2,
+          z: Math.random() * w,
+          pz: 0,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        }));
+        stars.forEach((s) => (s.pz = s.z));
 
-      let speed = 12;
-      let angle = 0;
-      let frame = 0;
+        let speed = 12;
+        let angle = 0;
+        let frame = 0;
 
-      const animate = () => {
-        if (!ctx) return;
-        frame++;
-        speed *= 1.07;
-        angle += 0.025;
+        const animate = () => {
+          if (!ctx) return;
+          frame++;
+          speed *= 1.07;
+          angle += 0.025;
 
-        ctx.fillStyle = 'rgba(6, 7, 12, 0.28)';
-        ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(6, 7, 12, 0.28)';
+          ctx.fillRect(0, 0, w, h);
 
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
 
-        for (const s of stars) {
-          s.pz = s.z;
-          s.z -= speed;
+          for (const s of stars) {
+            s.pz = s.z;
+            s.z -= speed;
 
-          if (s.z < 1) {
-            s.z = w;
-            s.pz = w;
-            s.x = (Math.random() - 0.5) * w * 2;
-            s.y = (Math.random() - 0.5) * h * 2;
+            if (s.z < 1) {
+              s.z = w;
+              s.pz = w;
+              s.x = (Math.random() - 0.5) * w * 2;
+              s.y = (Math.random() - 0.5) * h * 2;
+            }
+
+            const sx = (s.x / s.z) * (w * 0.6);
+            const sy = (s.y / s.z) * (h * 0.6);
+            const px = (s.x / s.pz) * (w * 0.6);
+            const py = (s.y / s.pz) * (h * 0.6);
+
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(sx, sy);
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = Math.min(6, (1 - s.z / w) * 5 + 0.5);
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = s.color;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          if (frame > 32) {
+            const radius = Math.pow(frame - 32, 2.5) * 6;
+            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.45, 'rgba(0, 245, 255, 0.9)');
+            grad.addColorStop(0.8, 'rgba(139, 92, 246, 0.5)');
+            grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
           }
 
-          const sx = (s.x / s.z) * (w * 0.6);
-          const sy = (s.y / s.z) * (h * 0.6);
-          const px = (s.x / s.pz) * (w * 0.6);
-          const py = (s.y / s.pz) * (h * 0.6);
-
-          ctx.beginPath();
-          ctx.moveTo(px, py);
-          ctx.lineTo(sx, sy);
-          ctx.strokeStyle = s.color;
-          ctx.lineWidth = Math.min(6, (1 - s.z / w) * 5 + 0.5);
-          ctx.shadowBlur = 12;
-          ctx.shadowColor = s.color;
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        if (frame > 32) {
-          const radius = Math.pow(frame - 32, 2.5) * 6;
-          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-          grad.addColorStop(0, '#ffffff');
-          grad.addColorStop(0.45, 'rgba(0, 245, 255, 0.9)');
-          grad.addColorStop(0.8, 'rgba(139, 92, 246, 0.5)');
-          grad.addColorStop(1, 'transparent');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-        }
+          requestAnimationFrame(animate);
+        };
 
         requestAnimationFrame(animate);
-      };
+      }
 
-      requestAnimationFrame(animate);
-    }
-
-    setTimeout(() => {
-      window.location.href = randomUrl;
-    }, 950);
+      setTimeout(() => {
+        window.location.href = randomUrl;
+      }, 950);
+    });
   });
 </script>
 

@@ -15,25 +15,35 @@ const recentPosts = posts
   </div>
 
   <div class="nova-posts-row">  
-    {recentPosts.map((post) => (
-      <div class="nova-post-card">
-        <a href={`/blog/${post.id}/`}>
-          <img src={post.data.image} alt={post.data.title} class="nova-post-img" />
-          <h3 class="nova-post-title">{post.data.title}</h3>
-        </a>
+    {recentPosts.map((post) => {
+      const cleanSlug = post.slug ?? post.id.replace(/\.mdx?$/, '');
+      return (
+        <div class="nova-post-card">
+          <a href={`/blog/${cleanSlug}/`} class="card-link">
+            <div class="img-frame">
+              <img
+                src={post.data.image}
+                alt={post.data.title}
+                class="nova-post-img"
+                transition:name={`post-img-${post.data.title}`}
+              />
+            </div>
+            <h3 class="nova-post-title">{post.data.title}</h3>
+          </a>
           <div class="nova-date-row">
             <p class="nova-post-date">{post.data.pubDate.toLocaleDateString()}</p>
             <div class="nova-info-wrapper">
               <div class="nova-info-button ripple-active">
                 <img src="/Nova.png" alt="More info" class="nova-info-icon" />
                 <div class="nova-info-box">
-                {post.data.description}
+                  {post.data.description}
+                </div>
               </div>
             </div>
-          </div>
-        </div>  
-      </div>
-    ))}
+          </div>  
+        </div>
+      );
+    })}
   </div>
 </section>
 
@@ -46,202 +56,267 @@ const recentPosts = posts
 </script>
 
 <style>
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-    }
+  .nova-preview {
+    max-width: 1040px;
+    margin: 3.5rem auto 7rem auto;
+    padding: 0 1.5rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: var(--text);
+  }
 
-    .nova-preview {
-      background: var(--section-bg);
-      padding: 2em;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--accent);
-      margin-bottom: 3em;
-      color: var(--text);
-    }
+  .nova-intro-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 3.5rem;
+    padding-left: 0.5rem;
+    animation: floatUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 
-    .nova-date-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 0.5em;
-    }
+  .nova-intro-img-d {
+    width: 92px;
+    height: auto;
+    flex-shrink: 0;
+    display: block;
+    filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.45));
+    animation: zeroGravityBob 5.5s ease-in-out infinite;
+  }
 
-    .nova-post-date {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--date-color);
-    }
+  .nova-speech-bubble {
+    position: relative;
+    background: rgba(18, 19, 36, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--nova-box-text);
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    font-family: monospace;
+    font-size: 0.98rem;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(0, 245, 255, 0.38);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 245, 255, 0.12);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.25);
+  }
 
-    .nova-info-wrapper {
-      margin-top: 0; /* remove vertical spacing */
-    }
+  .nova-posts-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
 
-    .nova-posts-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2em;
-        justify-content: space-between;
-    }
+  .nova-post-card {
+    position: relative;
+    background: rgba(15, 17, 28, 0.6);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(139, 92, 246, 0.32);
+    border-top: 1px solid rgba(0, 245, 255, 0.35);
+    border-radius: 20px;
+    padding: 1.35rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.1);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                box-shadow 0.4s ease;
+    opacity: 0;
+    animation: floatUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
 
-    .nova-post-card {
-        flex: 1;
-        max-width: 48%;
-        background: var(--card-bg);
-        border: 1px solid var(--accent);
-        border-left: 4px solid var(--card-accent);
-        border-radius: 8px;
-        padding: 1em;
-        position: relative;
-        box-shadow: var(--shadow);
-        color: var(--text);
-    }
+  .nova-post-card:nth-child(2) {
+    margin-top: 3.75rem;
+    animation-delay: 0.28s;
+  }
 
-    .nova-intro-img-d {
-        width:100px;
-        height: auto;
-        flex-shrink: 0;
-        display: block;
-    }
+  .nova-post-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 245, 255, 0.65);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 245, 255, 0.22);
+  }
 
-    .nova-info-icon {
-        width: 27px;
-        height: auto;
-        cursor: pointer;
-        z-index: 10;
-    }
-    .nova-info-icon:hover {
-      transform: scale(1.1);
-    }
+  .card-link {
+    text-decoration: none;
+    display: block;
+  }
 
-    .nova-info-wrapper {
-      position: relative;
-      margin-top: 1em;
-    }
+  .img-frame {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    margin-bottom: 1.1rem;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+  }
 
-    .nova-info-box {
-      display: none;
-      position: absolute;
-      top: 0px;
-      right: 40px;
-      left: auto;
-      background: var(--bg-2);
-      color: var(--info-text);
-      padding: 0.6em 1em;
-      border-radius: 8px;
-      box-shadow: 0 0 10px var(--border);
-      max-width: 400px;
-      width: 350px;
-      white-space: normal;
-      z-index: 10;
-      font-size: 0.9rem;
-      line-height: 1.4;
-      border: 1px solid var(--border);
-    }
-    .nova-info-box.visible {
-      display: block;
-    }
+  .nova-post-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-    .nova-info-button {
-      position: relative;
-      display: inline-block;
-    }
-    .nova-info-button:hover .nova-info-box {
-      display: block;
-    }
+  .nova-post-card:hover .nova-post-img {
+    transform: scale(1.05);
+  }
 
-    .ripple-active::before,
-    .ripple-active::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 24px;
-      height: 24px;
-      border: 2px solid var(--ripple-color);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1;
+  .nova-post-title {
+    font-size: 1.28rem;
+    line-height: 1.35;
+    margin: 0.25rem 0 0.85rem 0;
+    text-align: left;
+    color: var(--title-color);
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.28);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+  }
+
+  .nova-post-card:hover .nova-post-title {
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(0, 245, 255, 0.6);
+  }
+
+  .nova-date-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(139, 92, 246, 0.2);
+  }
+
+  .nova-post-date {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--date-color);
+  }
+
+  .nova-info-wrapper {
+    position: relative;
+    margin-top: 0;
+  }
+
+  .nova-info-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nova-info-icon {
+    width: 28px;
+    height: auto;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+  }
+
+  .nova-info-button:hover .nova-info-icon {
+    transform: scale(1.18) rotate(6deg);
+    filter: drop-shadow(0 0 8px #00f5ff);
+  }
+
+  .nova-info-box {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    right: 0;
+    width: 310px;
+    max-width: 82vw;
+    background: rgba(10, 12, 22, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--info-text);
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid #00f5ff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 245, 255, 0.28);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.28s;
+  }
+
+  .nova-info-button:hover .nova-info-box,
+  .nova-info-box.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .ripple-active::before,
+  .ripple-active::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--ripple-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    opacity: 0;
+    animation: novaRipple 2.2s infinite ease-out;
+  }
+
+  .ripple-active::after {
+    animation-delay: 1.1s;
+  }
+
+  @keyframes novaRipple {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.85;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(2.6);
       opacity: 0;
-      animation: novaRipple 2s infinite ease-out;
     }
-    .ripple-active::after {
-      animation-delay: 1s;
+  }
+
+  @keyframes zeroGravityBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  @keyframes floatUpFade {
+    0% {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nova-posts-row {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
     }
 
-    .nova-speech-bubble {
-        position: relative;
-        background: var(--card-bg);
-        color: var(--nova-box-text);
-        padding: 0.8em 1.2em;
-        border-radius: 12px;
-        font-family: monospace;
-        box-shadow: var(--nova-box-shadow);
-        max-width: 320px;  
-        font-size: 1rem;
-        line-height: 1.5;
-        margin-top: 0.5em;
-        border: 1px solid var(--section-border);
+    .nova-post-card:nth-child(2) {
+      margin-top: 0;
     }
 
     .nova-intro-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 1em;
-        margin-bottom: 2em;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
+  }
 
-    @keyframes novaRipple {
-      0% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 0.8;
-      }
-      100% {
-        transform: translate(-50%, -50%) scale(2.5);
-        opacity: 0;
-      }
-    }
-
-    @media (max-width: 700px) {
-        .nova-posts-row {
-            flex-wrap: wrap;
-            flex-direction: column;
-        }
-        .nova-info-box {
-          position: absolute;
-          top: 50%;
-          right: 100%;
-          left: auto;
-          transform: translateX(-50%);
-          width: auto;
-          max-width: 90vw;
-          min-width: 200px;
-          margin-top: 0.5rem;
-          font-size: 0.85rem;
-          padding: 0.6em 1em;
-          white-space: normal;
-          word-wrap: break-word;
-          overflow-wrap: anywhere;
-          box-sizing: border-box;
-          z-index: 10;
-        }
-        .nova-post-card {
-             max-width: 100%;
-        }
-    }
-    .nova-post-title {
-      font-size: 1.3rem; 
-      line-height: 1.3;
-      margin: 0.5em 0;
-      text-align: center;  
-      color: var(--title-color);
-    }
-    .nova-post-card a {
-      text-decoration: none;   /* removes underline from all text inside the link */
-    }
-
-    .nova-post-title {
-      text-decoration: none;   /* extra safety */
-    }
+  .nova-post-card:active .nova-post-img {
+    transform: scale(1);
+    transition-duration: 0.1s;
+  }
 </style>
