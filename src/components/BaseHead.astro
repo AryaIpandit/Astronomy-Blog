@@ -17,6 +17,10 @@ const { title, description, image = FallbackImage } = Astro.props;
 ---
 <ClientRouter />
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="GG.svg" />
@@ -68,5 +72,26 @@ const { title, description, image = FallbackImage } = Astro.props;
 	::view-transition-old(root),
 	::view-transition-new(root) {
 		animation-duration: 0.45s;
+	}
+
+	:root {
+		--font-body: 'Karla', sans-serif;
+		--font-heading: 'Space Grotesk', sans-serif;
+	}
+
+	body {
+		font-family: var(--font-body);
+	}
+
+	h1, h2, h3, h4, h5, h6, 
+	.nova-card-header, 
+	.section-tag, 
+	.quote-badge {
+		font-family: var(--font-heading);
+		letter-spacing: 0.02em;
+	}
+
+	code, pre, .nova-table, .nova-speech-bubble {
+		font-family: 'Courier New', Courier, monospace;
 	}
 </style>
