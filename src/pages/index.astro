@@ -11,416 +11,507 @@ import RecentPosts from '../components/RecentPosts.astro';
   <head>
     <BaseHead title="The Galactic Gateway" description={SITE_DESCRIPTION} />
   </head>
-  <script>
-	document.addEventListener("astro:page-load", () => {
-		const loader = document.getElementById("nova-loader");
-		if (loader) {
-		loader.style.opacity = "0";
-		loader.style.transition = "opacity 0.25s ease";
-		setTimeout(() => loader.remove(), 250);
-		}
-	});
-</script>
   <body>
-	<div id="comet-trail"></div>
-	<div id="nova-loader">
-  		<div class="nova-core"></div>
-  		<div class="nova-trail"></div>
-	</div>
+    <div id="comet-trail"></div>
     <Header />
+
     <main>
-		<div class="nova-quote-box">
-  			<p id="quote-text"></p>
-  			<span id="quote-author" class="author"></span>
-		</div>
+      <div class="nova-quote-box">
+        <p id="quote-text"></p>
+        <span id="quote-author" class="author"></span>
+      </div>
 
-		<RecentPosts />
+      <RecentPosts />
 
-		<section class="nova-section gateway-intro">
-			<h2>What is The Galactic Gateway?</h2>
-  			<div class="gateway-flex">
-				<div class="gateway-text">
-  					<p>
-    					The Galactic Gateway is a space I built to share curiosity about the universe. The name comes from the feeling that astronomy is like a doorway — once you step through, you start seeing connections everywhere, from the stars above to the science shaping our future.
-  					</p>
-  					<p>
-    					The blog mixes explanations of big cosmic ideas with smaller reflections, sometimes pulling in history, sometimes looking at the latest discoveries. It’s not meant to be a lecture hall, more like sitting down with someone who’s just as fascinated as you are and wants to swap thoughts.
-  					</p>
-					<p>
-						At its heart, The Galactic Gateway is about keeping that sense of wonder alive. If you’ve ever looked up at the night sky and felt both tiny and amazed, you’re already in the right place.
-					</p>
-				</div>
+      <section class="cosmic-panel gateway-intro">
+        <div class="panel-header">
+          <span class="section-tag">THE GATEWAY</span>
+          <h2>What is The Galactic Gateway?</h2>
+        </div>
 
-				<div class="gateway-image">
-					<img src="/GGFull.png" alt="The Galactic Gateway Illustration">
-				</div>
-			</div>
-		</section>
+        <div class="gateway-flex">
+          <div class="gateway-text">
+            <p>
+              The Galactic Gateway is a space I built to share curiosity about the universe. The name comes from the feeling that astronomy is like a doorway — once you step through, you start seeing connections everywhere, from the stars above to the science shaping our future.
+            </p>
+            <p>
+              The blog mixes explanations of big cosmic ideas with smaller reflections, sometimes pulling in history, sometimes looking at the latest discoveries. It’s not meant to be a lecture hall, more like sitting down with someone who’s just as fascinated as you are and wants to swap thoughts.
+            </p>
+            <p>
+              At its heart, The Galactic Gateway is about keeping that sense of wonder alive. If you’ve ever looked up at the night sky and felt both tiny and amazed, you’re already in the right place.
+            </p>
+          </div>
 
-		<section class="nova-section">
-  			<h2>Meet Nova the Neutrino</h2>
-  			<p>
-    			Nova is your cosmic companion and resident explorer of The Galactic Gateway.
-    			Tiny, speedy and endlessly curious, Nova zips through the universe in search of wonder,
-    			weirdness and the occasional misplaced blog post.
-  			</p>
+          <div class="gateway-image">
+            <img src="/GGFull.png" alt="The Galactic Gateway Illustration" />
+          </div>
+        </div>
+      </section>
 
-  			<div class="nova-flex">
-				<div class="nova-card">
-  					<div class="nova-card-header">NEUTRINO PROFILE</div>
-  					<table class="nova-table">
-    					<tr><td><strong>Name</strong></td><td>Nova</td></tr>
-    					<tr><td><strong>Species</strong></td><td>Neutrino</td></tr>
-    					<tr><td><strong>Size</strong></td><td>Subatomic, emotionally large</td></tr>
-    					<tr><td><strong>Speed</strong></td><td>Practically light-speed</td></tr>
-    					<tr><td><strong>Mood</strong></td><td>90% wonder, 10% confusion</td></tr>
-    					<tr><td><strong>Snack</strong></td><td>Cosmic microwave leftovers</td></tr>
-    					<tr><td><strong>Hobbies</strong></td><td>Stargazing, particle surfing, photobombing quasars</td></tr>
-  					</table>
-  				</div>
-				<div class="nova-img-wrapper">
-					<img src="/Nova.png" alt="Mascot" class="dark-only" />
-				</div>
-			</div>
+      <section class="cosmic-panel nova-dossier-section">
+        <div class="panel-header">
+          <span class="section-tag">FIELD COMPANION</span>
+          <h2>Meet Nova the Neutrino</h2>
+          <p class="dossier-lead">
+            Nova is your cosmic companion and resident explorer of The Galactic Gateway.
+            Tiny, speedy and endlessly curious, Nova zips through the universe in search of wonder,
+            weirdness and the occasional misplaced blog post.
+          </p>
+        </div>
 
-  			<p class="nova-lore">
-				Nova is modeled after a neutrino—a fundamental particle with near-zero mass,
-    			neutral charge, and the ability to pass through matter almost undetected.
-    			They’re elusive, fast and rarely interact—but when they do, it’s usually something interesting.
-    			Nova’s presence here reflects the idea that even the smallest particles can carry big curiosity.
-				<br /><br />
-				<em>Fun fact:</em> Trillions of neutrinos pass through your body every second, and you never notice.
-  			</p>
+        <div class="nova-flex">
+          <div class="nova-card">
+            <div class="nova-card-header">
+              <span class="status-dot"></span>
+              <span>NEUTRINO PROFILE // TELEMETRY</span>
+            </div>
+            <table class="nova-table">
+              <tr><td>Name</td><td>Nova</td></tr>
+              <tr><td>Species</td><td>Neutrino</td></tr>
+              <tr><td>Size</td><td>Subatomic, emotionally large</td></tr>
+              <tr><td>Speed</td><td>Practically light-speed</td></tr>
+              <tr><td>Mood</td><td>90% wonder, 10% confusion</td></tr>
+              <tr><td>Snack</td><td>Cosmic microwave leftovers</td></tr>
+              <tr><td>Hobbies</td><td>Stargazing, particle surfing, photobombing quasars</td></tr>
+            </table>
+          </div>
 
-  			<p class="nova-role">
-				Nova helps guide visitors through The Galactic Gateway, appearing on 404 pages,
-    			introducing blog posts and adding a spark of personality to your cosmic journey.
-  			</p>
-		</section>
+          <div class="nova-img-wrapper">
+            <div class="nova-aura"></div>
+            <img src="/Nova.png" alt="Nova the Neutrino" class="nova-mascot-img" />
+          </div>
+        </div>
+
+        <div class="nova-lore-grid">
+          <p class="nova-lore">
+            Nova is modeled after a neutrino—a fundamental particle with near-zero mass,
+            neutral charge, and the ability to pass through matter almost undetected.
+            They’re elusive, fast and rarely interact—but when they do, it’s usually something interesting.
+            Nova’s presence here reflects the idea that even the smallest particles can carry big curiosity.
+          </p>
+
+          <div class="nova-fact-pill">
+            <span class="fact-label">FUN FACT</span>
+            <p>Trillions of neutrinos pass through your body every second, and you never notice.</p>
+          </div>
+
+          <p class="nova-role">
+            Nova helps guide visitors through The Galactic Gateway, appearing on 404 pages,
+            introducing blog posts and adding a spark of personality to your cosmic journey.
+          </p>
+        </div>
+      </section>
     </main>
+
     <Footer />
-	<script is:client>
-  		async function loadQuote() {
-    		try {
-      			const response = await fetch('/data/quotes.json');
-      			const quotes = await response.json();
-      			const random = quotes[Math.floor(Math.random() * quotes.length)];
 
-    			const textEl = document.getElementById('quote-text');
-    			const authorEl = document.getElementById('quote-author');
+    <script>
+      let quoteInterval: ReturnType<typeof setInterval> | undefined;
 
-				textEl.style.opacity = 0;
-    			authorEl.style.opacity = 0;
+      async function loadQuote() {
+        const textEl = document.getElementById('quote-text');
+        const authorEl = document.getElementById('quote-author');
+        if (!textEl || !authorEl) return;
 
-				setTimeout(() => {
-      				textEl.textContent = `“${random.text}”`;
-      				authorEl.textContent = `— ${random.author}`;
+        try {
+          const response = await fetch('/data/quotes.json');
+          const quotes = await response.json();
+          const random = quotes[Math.floor(Math.random() * quotes.length)];
 
-      				textEl.style.opacity = 1;
-      				authorEl.style.opacity = 1;
-    			}, 600); 
-  			} catch (err) {
-    			console.error('Error loading quotes:', err);
-  			}
-		}
+          textEl.style.opacity = '0';
+          authorEl.style.opacity = '0';
 
-  		window.addEventListener('DOMContentLoaded', () => {
-    		loadQuote();
-    		setInterval(loadQuote, 5000);
-  		});
-	</script>
-	<script>
-		const trailContainer = document.getElementById("comet-trail");
+          setTimeout(() => {
+            if (!textEl || !authorEl) return;
+            textEl.textContent = `“${random.text}”`;
+            authorEl.textContent = `— ${random.author}`;
+            textEl.style.opacity = '1';
+            authorEl.style.opacity = '1';
+          }, 400);
+        } catch (err) {
+          console.error('Error loading quotes:', err);
+        }
+      }
 
-		if (!trailContainer) {
-			console.error("No #comet-trail element found");
-		}
+      document.addEventListener('astro:page-load', () => {
+        if (quoteInterval) clearInterval(quoteInterval);
+        loadQuote();
+        quoteInterval = setInterval(loadQuote, 5000);
+      });
 
-		document.addEventListener("mousemove", (e) => {
-			if (!trailContainer) return;
+      document.addEventListener('mousemove', (e) => {
+        const trailContainer = document.getElementById('comet-trail');
+        if (!trailContainer) return;
 
-			const dot = document.createElement("div");
-			dot.className = "comet-particle";
-			dot.style.left = e.clientX + "px";
-			dot.style.top = e.clientY + "px";
+        const dot = document.createElement('div');
+        dot.className = 'comet-particle';
+        dot.style.left = e.clientX + 'px';
+        dot.style.top = e.clientY + 'px';
 
-			trailContainer.appendChild(dot);
+        trailContainer.appendChild(dot);
 
-			setTimeout(() => {
-			dot.style.opacity = "0";
-			setTimeout(() => dot.remove(), 400);
-			}, 10);
-		});
-	</script>
+        setTimeout(() => {
+          dot.style.opacity = '0';
+          setTimeout(() => dot.remove(), 400);
+        }, 10);
+      });
+    </script>
   </body>
+
   <style>
-  	@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
-  	#nova-loader {
-    	position: fixed;
-    	top: 0;
-    	left: 0;
-    	width: 100%;
-    	height: 100%;
-    	background: black;
-    	display: flex;
-    	align-items: center;
-    	justify-content: center;
-    	z-index: 9999;
-  	}
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
 
-  	.nova-core {
-    	width: 40px;
-    	height: 40px;
-    	border-radius: 50%;
-    	background: radial-gradient(circle at center, #8a2be2, #4b0082);
-    	box-shadow: 0 0 20px #8a2be2, 0 0 40px #00ffff;
-    	animation: pulse 1.5s infinite ease-in-out;
-  	}
+    .nova-quote-box {
+      position: relative;
+      max-width: 780px;
+      margin: 2.5rem auto 1rem auto;
+      padding: 1.25rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(15, 17, 28, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-top: 1px solid rgba(0, 245, 255, 0.35);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(139, 92, 246, 0.1);
+      color: var(--nova-box-text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      font-style: italic;
+    }
 
-  	.nova-trail {
-    	position: absolute;
- 		width: 80px;
-    	height: 80px;
-    	border: 2px dashed rgba(138, 43, 226, 0.5);
-    	border-radius: 50%;
-    	animation: orbit 2s linear infinite;
-  	}
+    .nova-quote-box p {
+      margin: 0.25rem 0 0 0;
+    }
 
-  	@keyframes pulse {
-    	0%, 100% { transform: scale(1); opacity: 1; }
-    	50% { transform: scale(1.3); opacity: 0.7; }
-  	}
+    .nova-quote-box .author {
+      display: block;
+      margin-top: 0.65rem;
+      font-size: 0.95rem;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--date-color);
+    }
 
-  	@keyframes orbit {
-    	0% { transform: rotate(0deg); }
-    	100% { transform: rotate(360deg); }
-  	}
+    #quote-text,
+    #quote-author {
+      opacity: 1;
+      transition: opacity 0.4s ease-in-out;
+    }
 
-	.nova-quote-box {
-  		background: var(--section-bg);
-  		padding: 0.5em;
-  		border-radius: 12px;
-  		text-align: center;
-  		max-width: 700px;
-  		margin: 1em auto;
-		box-shadow: var(--shadow);
-		color: var(--nova-box-text);
-		border: 1px solid var(--border);
-		font-family: 'Nunito', sans-serif;
-		font-weight: 500;
-		line-height: 1.6;
-		font-style: italic;
-	}
+    /* Shared Glass Panel Layout */
+    .cosmic-panel {
+      max-width: 1000px;
+      margin: 0 auto 5.5rem auto;
+      padding: 2.75rem 3rem;
+      border-radius: 24px;
+      background: rgba(15, 17, 28, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      border-top: 1px solid rgba(0, 245, 255, 0.38);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(139, 92, 246, 0.1);
+      color: var(--nova-box-text);
+    }
 
-	.nova-quote-box .author {
-  		display: block;
-  		margin-top: 1em;
-  		font-size: 1.2rem;
-  		color: var(--date-color);
-	}
+    .panel-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
 
-	#quote-text,
-	#quote-author {
-  		opacity: 1;
-  		transition: opacity 0.4s ease-in-out;
-	}
+    .section-tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: #00f5ff;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
 
-	.fade-out {
-  		opacity: 0;
-	}
+    .cosmic-panel h2 {
+      font-size: 1.9rem;
+      color: #ffffff;
+      margin: 0;
+      text-shadow: 0 0 16px rgba(0, 245, 255, 0.32);
+    }
 
-	.nova-section {
-		font-size: 0.95rem;
-		text-align: initial;
-  		max-width: 700px;
- 		margin: 2em auto;
-  		padding: 1em;
-  		background: var(--section-bg);
-  		border-radius: 8px;
-  		color: var(--nova-box-text);
-  		box-shadow: var(--nova-box-shadow);
-		border: 1px solid var(--border);
-	}
+    .dossier-lead {
+      max-width: 680px;
+      margin: 1rem auto 0 auto;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--text);
+      opacity: 0.92;
+    }
 
-	.nova-section h2 {
-  		font-size: 1.6rem;
-  		color: var(--accent);
-  		margin-bottom: 1em;
-  		text-align: center;
-	}
+    /* Gateway Intro Section */
+    .gateway-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
 
-	.nova-section p {
-  		line-height: 1.6;
-  		margin-bottom: 1em;
-	}
+    .gateway-text {
+      flex: 1 1 58%;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      text-align: left;
+    }
 
-	.nova-card {
-		position: relative;
-		text-align: left;
-  		background: var(--card-bg);
-		border: 2px solid (--border);
-		border-left: 4px solid var(--card-accent);
-  		color: var(--info-text);
-  		font-family: 'Courier New', monospace;
-  		padding: 1em;
-  		border-radius: 8px;
- 		box-shadow: var(--shadow);
-  		flex: 1;
-  		font-size: 0.85rem;
-		max-width: 55%;
-	}
+    .gateway-text p {
+      margin: 0 0 1.15rem 0;
+    }
 
-	.nova-card-header {
-  		position: absolute;
-  		top: -1.2em;
-  		left: 0;
-  		font-size: 0.75rem;
-  		color: var(--card-accent);
-  		background: #000;
-  		padding: 0.2em 0.5em;
-  		border-radius: 4px;
-  		box-shadow: 0 0 6px var(--card-accent);
-  		font-weight: bold;
-	}
+    .gateway-text p:last-child {
+      margin-bottom: 0;
+    }
 
-	.nova-table {
-  		width: 100%;
-  		border-collapse: collapse;
-  		font-size: 0.85rem;
-	}
+    .gateway-image {
+      flex: 1 1 38%;
+      max-width: 340px;
+    }
 
-	.nova-table td {
-  		padding: 0.3em 0.4em;
-  		border-bottom: 1px dashed #4b0082;
-  		vertical-align: top;
-	}
+    .gateway-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(139, 92, 246, 0.25);
+      object-fit: contain;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-	.nova-table td:first-child {
-  		color: var(--card-accent);
-  		width: 35%;
-		padding-right: 0.4em
-	}
+    .gateway-image img:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
 
-	.nova-card p {
-  		margin: 0.4em 0;
-	}
+    /* Meet Nova HUD Telemetry Dossier */
+    .nova-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      margin: 2rem 0 2.25rem 0;
+    }
 
-	.nova-img-wrapper {
-  		flex: 0 0 auto;
-  		max-width: 220px;
-	}
+    .nova-card {
+      position: relative;
+      flex: 1;
+      text-align: left;
+      background: rgba(10, 12, 22, 0.78);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      border-left: 3px solid #00f5ff;
+      color: var(--info-text);
+      font-family: 'Courier New', monospace;
+      padding: 1.6rem 1.5rem 1.25rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: inset 0 0 24px rgba(0, 245, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
 
-	.nova-flex {
-  		display: flex;
-  		align-items: flex-start;
-  		justify-content: space-between;
-  		gap: 1em;
- 		flex-wrap: nowrap;
-	}
+    .nova-card-header {
+      position: absolute;
+      top: -0.85rem;
+      left: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: #00f5ff;
+      background: #080a14;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 255, 0.5);
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.25);
+      font-weight: bold;
+    }
 
-	.dark-only {
-  		width: 100%;
-  		height: auto;
-  		border-radius: 8px;
-  		box-shadow: 0 0 10px var(--accent-2);
-  		object-fit: contain;
-	}
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00f5ff;
+      box-shadow: 0 0 8px #00f5ff;
+      animation: statusPulse 2s infinite ease-in-out;
+    }
 
-	.nova-lore,
-	.nova-role{
-  		font-size: 0.95rem !important;
-  		line-height: 1.6;
-  		margin-top: 1em;
-	}
+    .nova-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
 
-	@media (max-width: 600px) {
-  		.nova-flex {
-    		flex-direction: column;
-    		align-items: center;
-  		}
+    .nova-table tr {
+      transition: background 0.2s ease;
+    }
 
-  		.nova-card,
-  		.nova-img {
-    		max-width: 100%;
-  		}
-	}
+    .nova-table tr:hover {
+      background: rgba(0, 245, 255, 0.06);
+    }
 
-	.gateway-text {
-  		flex: 1 1 55%;
-  		font-size: 1rem;
-  		line-height: 1.6;
-		text-align: left;
-	}
+    .nova-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px dashed rgba(139, 92, 246, 0.35);
+      vertical-align: top;
+      line-height: 1.45;
+    }
 
-	.gateway-flex {
-  		display: flex;
-  		align-items: center;
-  		justify-content: space-between;
-  		gap: 2rem;
-	}
+    .nova-table tr:last-child td {
+      border-bottom: none;
+    }
 
-	.gateway-image {
-  		flex: 1 1 40%;
-  		max-width: 320px;
-	}
+    .nova-table td:first-child {
+      color: #00f5ff;
+      font-weight: bold;
+      width: 28%;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
 
-	.gateway-image img {
-  		width: 100%;
-  		height: auto;
-  		border-radius: 12px;
-  		box-shadow: 0 0 10px var(--card-accent);
-  		object-fit: contain;
-	}
+    /* Floating Nova Mascot Showcase */
+    .nova-img-wrapper {
+      position: relative;
+      flex: 0 0 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-	@media (max-width: 720px) {
-  		.gateway-flex {
-    		flex-direction: column;
-    		text-align: left;
-  		}
+    .nova-aura {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 245, 255, 0.22) 0%, rgba(139, 92, 246, 0.18) 50%, transparent 72%);
+      filter: blur(12px);
+      z-index: 0;
+    }
 
-  		.gateway-image {
-    		margin-top: 1rem;
-    		max-width: 100%;
-  		}
-	}
+    .nova-mascot-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 24px rgba(139, 92, 246, 0.5));
+      animation: novaFloat 5.5s ease-in-out infinite;
+    }
 
-	.gateway-intro h2 {
-  		text-align: center;
-  		display: block;
-  		width: 100%;
-	}
+    /* Dossier Bottom Lore & Fact Pill */
+    .nova-lore-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border-top: 1px solid rgba(139, 92, 246, 0.25);
+      padding-top: 1.75rem;
+    }
 
-	#comet-trail {
-		position: fixed;
-		top: 0;
-		left: 0;
-		pointer-events: none;
-		width: 100%;
-		height: 100%;
-		overflow: visible;
-		z-index: 9998;
-	}
+    .nova-lore,
+    .nova-role {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin: 0;
+    }
 
-	.comet-particle {
-		position: absolute;
-		width: 8px;
-		height: 8px;
-		background: var(--accent);
-		border-radius: 50%;
-		opacity: 0.9;
-		transform: translate(-50%, -50%);
-		transition: opacity 0.4s linear;
-	}
+    .nova-fact-pill {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(0, 245, 255, 0.08));
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      border-radius: 14px;
+      padding: 0.9rem 1.25rem;
+    }
 
-	@keyframes cometFade {
-		0% {
-			opacity: 0.9;
-			transform: scale(1) translate(-50%, -50%);
-		}
-		100% {
-			opacity: 0;
-			transform: scale(0.3) translate(-50%, -50%);
-		}
-	}
-	</style>
+    .fact-label {
+      flex-shrink: 0;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      color: #06070c;
+      background: #00f5ff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.4);
+    }
+
+    .nova-fact-pill p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #f8fafc;
+    }
+
+    /* Cursor Comet Trail */
+    #comet-trail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      z-index: 9998;
+    }
+
+    .comet-particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.9;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.4s linear;
+    }
+
+    @keyframes novaFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    @media (max-width: 768px) {
+      .cosmic-panel {
+        padding: 1.75rem 1.35rem;
+        margin: 0 1rem 3.5rem 1rem;
+      }
+
+      .nova-quote-box {
+        margin: 1.75rem 1rem 1rem 1rem;
+        padding: 1.25rem 1.25rem 1rem 1.25rem;
+      }
+
+      .gateway-flex,
+      .nova-flex {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .gateway-image {
+        max-width: 280px;
+      }
+
+      .nova-card {
+        width: 100%;
+      }
+
+      .nova-fact-pill {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
 </html>

@@ -48,10 +48,20 @@ const recentPosts = posts
 </section>
 
 <script>
-  document.querySelectorAll('.nova-info-button').forEach(button => {
-    button.addEventListener('mouseenter', () => {
-      button.classList.remove('ripple-active');
-    }, { once: true });
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll('.nova-info-button').forEach((button) => {
+      let hoverTimer: ReturnType<typeof setTimeout>;
+
+      button.addEventListener('mouseenter', () => {
+        hoverTimer = setTimeout(() => {
+          button.classList.remove('ripple-active');
+        }, 140);
+      });
+
+      button.addEventListener('mouseleave', () => {
+        clearTimeout(hoverTimer);
+      });
+    });
   });
 </script>
 
@@ -318,5 +328,11 @@ const recentPosts = posts
   .nova-post-card:active .nova-post-img {
     transform: scale(1);
     transition-duration: 0.1s;
+  }
+
+  .nova-info-button:hover.ripple-active::before,
+  .nova-info-button:hover.ripple-active::after {
+    opacity: 0;
+    animation-play-state: paused;
   }
 </style>
