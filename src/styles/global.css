@@ -5,55 +5,32 @@
  */
 
 :root {
-	--bg: #ffffff;
-  	--text: #000000;
-  	--accent: #7a7d5e;
-	--accent-2: #9933ff;
-  	--card-bg: linear-gradient(to bottom left, #b1a9a9, #f7f7f7);
-  	--shadow: 0 0 10px rgba(0,0,0,0.5);
-  	--header-bg: #eee7e7;
-	--section-bg: linear-gradient(to bottom right, #d7b196, #a7a7bf);
-	--title-color: #1a1a1a;
-	--date-color: #555;
-	--card-accent: #999999;
-	--border: #000000;
-	--bg-2: #f7f7f7;
-	--info-text: #222222;
-	--section-border: #4b0082;
-  	--nova-box-text: #333333;
-  	--nova-box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
-	--ripple-color: #999999;
-	--button-gradient: linear-gradient(135deg, #d7b196, #a7a7bf);
-	--hover-shadow: 0 0 15px rgba(191, 172, 169);
-}
+  --bg: #06070c;
+  --bg-2: #0f111c;
+  --header-bg: rgba(6, 7, 12, 0.88);
+  --section-bg: linear-gradient(145deg, #0a0b14, #111022);
+  --card-bg: linear-gradient(145deg, #121324, #080911);
+  --info-bg: #141529;
 
-html[data-theme='dark'] {
-  background-color: #000;
-  color: #fff;
-}
+  --text: #e2e8f0;
+  --title-color: #00f5ff;     
+  --nova-box-text: #22d3ee;   
+  --info-text: #00f5ff;     
+  --date-color: #a5b4fc; 
 
-[data-theme="dark"] {
-  --bg: #121212; 
-  --text: #e0e0e0;  
-  --accent: #00ccff;
-  --header-bg: #0b0b0b;
-  --accent-2: #8a2be2;
-  --card-bg: linear-gradient(to bottom right, #1a1a40, #000);
-  --shadow: 0 0 12px #4b0082;
-  --section-bg: linear-gradient(to bottom right, #0a0a23, #1a1a40);
-  --title-color: #00ccff;
-  --date-color: #ccc;
-  --card-accent: #8a2be2;
-  --border: #00ccff;
-  --info-bg: #1a1a40;
-  --info-text: #00ffff;
-  --nova-box-text: #00ffff;
-  --section-border: #8a2be2;
-  --nova-box-shadow: 0 0 12px #4b0082;
-  --ripple-color: #00ffff;
-  --bg-2: #0a0a23;
-  --button-gradient: linear-gradient(135deg, #8a2be2, #00ffff);
-  --hover-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+  --accent: #8b5cf6;  
+  --accent-2: #6366f1; 
+  --card-accent: #00f5ff; 
+  --ripple-color: #00f5ff;
+
+  --border: rgba(0, 245, 255, 0.4);
+  --section-border: rgba(139, 92, 246, 0.55);
+  --shadow: 0 8px 28px rgba(109, 40, 217, 0.18);
+  --nova-box-shadow: 0 4px 20px rgba(0, 245, 255, 0.15);
+  --hover-shadow: 0 8px 25px rgba(0, 245, 255, 0.35);
+  --button-gradient: linear-gradient(135deg, #7c3aed, #00f5ff);
+
+  color-scheme: dark;
 }
 
 @font-face {
@@ -73,6 +50,12 @@ html[data-theme='dark'] {
 html, body {
   max-width: 100%;
   overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+html {
+	scroll-behavior: smooth;
 }
 
 #icon {
@@ -225,10 +208,3 @@ article td {
 article th {
   color: var(--text);
 }
-
-.dark-only { display: none; }
-
-[data-theme='dark'] .light-only { display: none; }
-[data-theme='dark'] .dark-only { display: block; margin: auto; width: 60%; }
-
-.light-only { display: block; margin: auto; width: 60%; }

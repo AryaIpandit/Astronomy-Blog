@@ -1,0 +1,113 @@
+---
+// src/components/Search.astro
+// Live title filter — no props needed.
+// Requires data-post-title on each post <li> in the parent page.
+---
+
+<div class="search-wrapper">
+  <div class="search-input-row">
+    <span class="search-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </span>
+    <input
+      id="search-input"
+      type="search"
+      placeholder="Filter posts…"
+      autocomplete="off"
+      aria-label="Filter blog posts by title"
+    />
+  </div>
+  <p id="search-empty" class="search-empty" hidden>
+    No posts match that search.
+  </p>
+</div>
+
+<script>
+  const input = document.getElementById("search-input");
+  const empty = document.getElementById("search-empty");
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    const items = document.querySelectorAll("[data-post-title]");
+    let visible = 0;
+
+    items.forEach((el) => {
+      const title = el.getAttribute("data-post-title").toLowerCase();
+      const show = !q || title.includes(q);
+      el.hidden = !show;
+      if (show) visible++;
+    });
+
+    empty.hidden = !q || visible > 0;
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      input.value = "";
+      input.dispatchEvent(new Event("input"));
+      input.blur();
+    }
+  });
+</script>
+
+<style>
+  .search-wrapper {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+  }
+
+  .search-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgb(var(--gray-light, 240 240 240) / 0.6);
+    border: 1px solid rgb(var(--gray, 180 180 180) / 0.4);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-input-row:focus-within {
+    border-color: rgb(var(--accent, 136 58 234));
+    box-shadow: 0 0 0 3px rgb(var(--accent, 136 58 234) / 0.15);
+  }
+
+  .search-icon {
+    display: flex;
+    color: rgb(var(--gray, 130 130 130));
+    flex-shrink: 0;
+  }
+
+  #search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 0.975rem;
+    color: inherit;
+    caret-color: rgb(var(--accent, 136 58 234));
+  }
+
+  #search-input::placeholder { color: rgb(var(--gray, 160 160 160)); }
+  #search-input::-webkit-search-cancel-button { display: none; }
+
+  .search-empty {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.88rem;
+    color: rgb(var(--gray, 150 150 150));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .search-input-row {
+      background: rgb(255 255 255 / 0.05);
+      border-color: rgb(255 255 255 / 0.1);
+    }
+  }
+</style>

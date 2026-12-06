@@ -8,7 +8,7 @@ const recentPosts = posts
 
 <section class="nova-preview">
   <div class="nova-intro-row">
-    <img src="/Nova.png" alt="Nova" class="nova-intro-img" />
+		<img src="/Nova.png" alt="Mascot" class="nova-intro-img-d" />
     <div class="nova-speech-bubble">
         What do you want to explore today?
     </div>
@@ -98,10 +98,11 @@ const recentPosts = posts
         color: var(--text);
     }
 
-    .nova-intro-img {
+    .nova-intro-img-d {
         width:100px;
         height: auto;
         flex-shrink: 0;
+        display: block;
     }
 
     .nova-info-icon {
@@ -129,7 +130,7 @@ const recentPosts = posts
       color: var(--info-text);
       padding: 0.6em 1em;
       border-radius: 8px;
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 10px var(--border);
       max-width: 400px;
       width: 350px;
       white-space: normal;

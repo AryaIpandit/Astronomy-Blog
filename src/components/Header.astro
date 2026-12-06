@@ -1,177 +1,387 @@
 ---
-import HeaderLink from './HeaderLink.astro';
-import ThemeToggle from './ThemeToggle.astro';
+import { getCollection } from "astro:content";
+const posts = await getCollection('blog')
+const postUrls = posts.map((post) => {
+  const cleanSlug = post.slug ?? post.id.replace(/\.mdx?$/, '');
+  return `/blog/${cleanSlug}/`;
+});
+
+const pathname = new URL(Astro.request.url).pathname;
+const currentPath = pathname.slice(1);
 ---
 
-<header>
-	<nav class="nav-container">
-  		<div class="site-name">
-    		<h2><a href="/">The Galactic Gateway</a></h2>
-  		</div>
+<header class="constellation-header">
+  <a href="/" class="glass-node brand-node">
+    <span class="status-dot" title="Observatory Online"></span>
+    <span class="brand-title">Galactic Gateway</span>
+  </a>
 
-  		<div class="internal-links">
-    		<HeaderLink href="/">Home</HeaderLink>
-    		<HeaderLink href="/blog">Blog</HeaderLink>
-    		<HeaderLink href="/about">About Me</HeaderLink>
-  		</div>
+  <nav class="glass-node nav-dock" aria-label="Main Navigation">
+    <a href="/" class={currentPath === "" ? "nav-link active" : "nav-link"}>
+      Explore
+    </a>
+    <a href="/blog" class={currentPath.startsWith("blog") ? "nav-link active" : "nav-link"}>
+      Transmissions
+    </a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      id="warp-btn"
+      class="warp-trigger"
+      data-posts={JSON.stringify(postUrls)}
+    >
+    <svg class="warp-spark" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path d="M12 2a10 10 0 1 0 10 10" />
+      <path d="M12 6a6 6 0 1 1-6 6" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+    </svg>
+      <span>Warp</span>
+    </button>
+  </nav>
 
-		<div class="right-actions">
-  			<div class="theme-toggle">
-    			<ThemeToggle />
-  			</div>
-
-  			<div class="social-links">
-  				<a href="https://github.com/AryaIpandit/Astronomy-Blog" target="_blank">
-    				<span class="sr-only">Go to The Galactic Gateways's GitHub repo</span>
-    				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
-      					<path
-        					fill="currentColor"
-        					d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-        					0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53
-        					.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-        					0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09
-        					2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65
-        					3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-      					/>
-    				</svg>
-  				</a>
-				<a href="https://mail.google.com/mail/?view=cm&fs=1&to=galacticgateway@duck.com">
-  					<svg viewBox="0 0 24 24" aria-hidden="true" width="32" height="32">
-  						<path
-    						fill="currentColor"
-    						d="M20 4H4c-1.1 0-2 .9-2 2v12c0 
-       							1.1.9 2 2 2h16c1.1 0 2-.9 
-       							2-2V6c0-1.1-.9-2-2-2zm0 
-       							4.99-8 5-8-5V6l8 
-       							5 8-5v2.99z"
-  						/>
-					</svg>
-				</a>
-			</div>
-		</div>
-	</nav>
+  <div class="action-wrapper">
+    <button type="button" id="scroll-subscribe-btn" class="glass-node action-node">
+      <span class="action-text">Subscribe</span>
+      <span class="action-arrow">↓</span>
+    </button>
+  </div>
 </header>
+
+<canvas id="warp-canvas" class="warp-canvas" aria-hidden="true"></canvas>
+
+<script>
+  const subBtn = document.getElementById('scroll-subscribe-btn');
+  subBtn?.addEventListener('click', () => {
+    const footer = document.getElementById('newsletter') || document.querySelector('footer');
+    footer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const warpBtn = document.getElementById('warp-btn');
+  const canvas = document.getElementById('warp-canvas') as HTMLCanvasElement | null;
+
+  warpBtn?.addEventListener('click', () => {
+    const urls = JSON.parse(warpBtn.getAttribute('data-posts') || '[]');
+    if (!urls.length) return;
+
+    const available = urls.filter((u: string) => u !== window.location.pathname);
+    const pool = available.length ? available : urls;
+    const randomUrl = pool[Math.floor(Math.random() * pool.length)];
+
+    document.documentElement.classList.add('warping-active');
+
+    if (canvas) {
+      canvas.classList.add('active');
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      const cx = w / 2;
+      const cy = h / 2;
+
+      const palette = ['#00f5ff', '#8b5cf6', '#c084fc', '#38bdf8', '#ffffff'];
+      const stars = Array.from({ length: 260 }, () => ({
+        x: (Math.random() - 0.5) * w * 2,
+        y: (Math.random() - 0.5) * h * 2,
+        z: Math.random() * w,
+        pz: 0,
+        color: palette[Math.floor(Math.random() * palette.length)],
+      }));
+      stars.forEach((s) => (s.pz = s.z));
+
+      let speed = 12;
+      let angle = 0;
+      let frame = 0;
+
+      const animate = () => {
+        if (!ctx) return;
+        frame++;
+        speed *= 1.07;
+        angle += 0.025;
+
+        ctx.fillStyle = 'rgba(6, 7, 12, 0.28)';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+
+        for (const s of stars) {
+          s.pz = s.z;
+          s.z -= speed;
+
+          if (s.z < 1) {
+            s.z = w;
+            s.pz = w;
+            s.x = (Math.random() - 0.5) * w * 2;
+            s.y = (Math.random() - 0.5) * h * 2;
+          }
+
+          const sx = (s.x / s.z) * (w * 0.6);
+          const sy = (s.y / s.z) * (h * 0.6);
+          const px = (s.x / s.pz) * (w * 0.6);
+          const py = (s.y / s.pz) * (h * 0.6);
+
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(sx, sy);
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = Math.min(6, (1 - s.z / w) * 5 + 0.5);
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = s.color;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        if (frame > 32) {
+          const radius = Math.pow(frame - 32, 2.5) * 6;
+          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.45, 'rgba(0, 245, 255, 0.9)');
+          grad.addColorStop(0.8, 'rgba(139, 92, 246, 0.5)');
+          grad.addColorStop(1, 'transparent');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        requestAnimationFrame(animate);
+      };
+
+      requestAnimationFrame(animate);
+    }
+
+    setTimeout(() => {
+      window.location.href = randomUrl;
+    }, 950);
+  });
+</script>
+
 <style>
-	header {
-  		background-color: var(--header-bg);
-  		color: var(--text);
-  		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* optional: soften shadow */
-  		transition: background-color 0.3s ease, color 0.3s ease;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-	}
+  .constellation-header {
+    max-width: 1120px;
+    margin: 1.75rem auto 3.5rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 1.25rem;
+    z-index: 100;
+    pointer-events: none;
+    animation: headerFloatIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 
-	.site-name h2 {
-  		margin: 0;
-  		font-size: 1em;
-	}
+  .glass-node {
+    pointer-events: auto;
+    background: rgba(15, 17, 28, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(139, 92, 246, 0.32);
+    border-radius: 999px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 12px rgba(139, 92, 246, 0.12);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+  }
 
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
+  .glass-node:hover {
+    border-color: rgba(0, 245, 255, 0.55);
+    box-shadow: 0 8px 28px rgba(0, 245, 255, 0.18);
+  }
 
-	.nav-container {
-  		display: flex;
-  		flex-wrap: wrap;
-  		justify-content: space-between;
-  		align-items: center;
-  		gap: 1rem;
-  		padding: 1rem;
-	}
+  .brand-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 1.25rem;
+    text-decoration: none;
+    color: var(--title-color);
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.03em;
+  }
 
-	nav {
-  		display: flex;
- 		justify-content: space-between;
-  		align-items: center;
-  		position: relative;
-  		padding: 1rem;
-	}
+  .brand-node:hover {
+    transform: translateY(-2px);
+  }
 
-	.internal-links {
-  		display: flex;
-  		justify-content: center;
-  		gap: 1rem;
-		position: static;
-	}
+  .brand-title {
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.3);
+  }
 
-	.internal-links a {
-  		color: var(--black);
-	}
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #00f5ff;
+    box-shadow: 0 0 10px #00f5ff;
+    animation: pulseGlow 2.4s infinite ease-in-out;
+  }
 
-	.right-actions {
-  		display: flex;
-  		align-items: center;
-  		gap: 10rem;
-	}
+  .nav-dock {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.5rem;
+  }
 
-	.theme-toggle {
-  		display: flex;
-  		justify-content: center;
-  		flex: 0 0 auto;
-  		margin: 0;
-	}
+  .nav-link {
+    position: relative;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.25s ease, background 0.25s ease;
+  }
 
-	.theme-toggle button {
-  		pointer-events: auto;
-  		z-index: 1;
-	}
+  .nav-link:hover {
+    color: #00f5ff;
+    background: rgba(255, 255, 255, 0.04);
+  }
 
-	.social-links {
-  		display: flex;
-  		align-items: flex-end;
-		gap: 2rem;
-	}
+  .nav-link.active {
+    color: #00f5ff;
+    background: rgba(139, 92, 246, 0.18);
+    box-shadow: inset 0 0 10px rgba(0, 245, 255, 0.15);
+    text-shadow: 0 0 8px rgba(0, 245, 255, 0.35);
+  }
 
-	.social-links a {
-  		color: inherit;
-	}
+  .action-arrow {
+    color: #00f5ff;
+    font-size: 0.95rem;
+    transition: transform 0.25s ease;
+  }
 
-	.social-links a:hover svg {
-  		transform: scale(1.1);
-  		transition: transform 0.2s ease;
-	}
+  .action-node {
+    appearance: none;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: 999px;
+    color: #f8fafc;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(0, 245, 255, 0.22));
+    border: 1px solid rgba(0, 245, 255, 0.55);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 245, 255, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
 
-	.site-name h2 {
-  		margin: 0;
-  		font-size: 1.2em;
-	}
+  .action-node:hover {
+    transform: translateY(-2px);
+    border-color: #00f5ff;
+    box-shadow: 0 8px 26px rgba(0, 245, 255, 0.35);
+  }
 
-	.site-name a {
-		color: var(--black);
-	}
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
 
-	nav {
-  		display: flex;
-  		justify-content: space-between;
-  		align-items: center;
-  		padding: 1rem;
-	}
+  @keyframes headerFloatIn {
+    0% { opacity: 0; transform: translateY(-14px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
 
-	nav a {
-  		color: var(--black); 
-	}
+  @media (max-width: 768px) {
+    .constellation-header {
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      top: 0;
+    }
+    .brand-node { order: 1; }
+    .action-wrapper { order: 2; }
+    .nav-dock { order: 3; width: 100%; justify-content: center; }
+  }
 
-	.center-group {
-  		display: flex;
-  		align-items: center;
-  		gap: 1rem;
-	}
+  .dock-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(139, 92, 246, 0.35);
+    margin: 0 0.15rem;
+  }
 
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
-	}
-	.social-links,
-	.social-links a {
-		display: flex;
-	}
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
-		}
-	}
-	a[href^="mailto:"] {
-  		position: relative;
-  		z-index: 10;
-	}
+  .warp-trigger {
+    appearance: none;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 1rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #00f5ff;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(0, 245, 255, 0.12));
+    border: 1px dashed rgba(0, 245, 255, 0.5);
+    box-shadow: inset 0 0 12px rgba(139, 92, 246, 0.25);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .warp-spark {
+    display: inline-block;
+    color: #c084fc;
+    font-size: 0.95rem;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+  }
+
+  .warp-trigger:hover {
+    color: #fff;
+    border-style: solid;
+    border-color: #00f5ff;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(0, 245, 255, 0.3));
+    box-shadow: 0 0 18px rgba(0, 245, 255, 0.45), inset 0 0 12px rgba(0, 245, 255, 0.3);
+    transform: scale(1.05);
+  }
+
+  .warp-trigger:hover .warp-spark {
+    color: #00f5ff;
+    transform: rotate(180deg) scale(1.2);
+  }
+
+  .warp-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .warp-canvas.active {
+    opacity: 1;
+  }
+
+  /* Target main & header instead of body so fixed viewport coordinates never drop */
+  :global(html.warping-active main),
+  :global(html.warping-active .constellation-header),
+  :global(html.warping-active footer) {
+    transform-origin: 50% 50vh;
+    animation: suckIntoVortex 0.85s cubic-bezier(0.55, 0.05, 0.25, 1) forwards;
+  }
+
+  @keyframes suckIntoVortex {
+    0% {
+      transform: scale(1) rotate(0deg);
+      filter: blur(0px);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0.02) rotate(-25deg);
+      filter: blur(6px);
+      opacity: 0;
+    }
+  }
 </style>

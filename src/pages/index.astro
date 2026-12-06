@@ -79,7 +79,7 @@ import RecentPosts from '../components/RecentPosts.astro';
   					</table>
   				</div>
 				<div class="nova-img-wrapper">
-					<img src="/Nova.png" alt="Nova the Neutrino" class-"nova-img" />
+					<img src="/Nova.png" alt="Mascot" class="dark-only" />
 				</div>
 			</div>
 
@@ -318,12 +318,11 @@ import RecentPosts from '../components/RecentPosts.astro';
  		flex-wrap: nowrap;
 	}
 
-	.nova-img {
+	.dark-only {
   		width: 100%;
   		height: auto;
-		display: block;
   		border-radius: 8px;
-  		box-shadow: 0 0 10px #8a2be2;
+  		box-shadow: 0 0 10px var(--accent-2);
   		object-fit: contain;
 	}
 

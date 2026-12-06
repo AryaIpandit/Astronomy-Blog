@@ -16,11 +16,6 @@ import Footer from '../components/Footer.astro';
         padding: 4em 1em;
       }
 
-      .nova-img {
-        margin: 2em auto;
-        max-width: 200px;
-      }
-
       @keyframes pulse {
         0%, 100% { transform: scale(1); opacity: 1; }
         50% { transform: scale(1.1); opacity: 0.8; }
@@ -30,20 +25,69 @@ import Footer from '../components/Footer.astro';
         color: var(--nova-box-text);
         text-decoration: underline;
       }
+
+      .nova-img {
+        margin: 2em auto;
+        max-width: 200px;
+        filter: drop-shadow(0 0 24px rgba(139, 92, 246, 0.4));
+        animation: pulse 4s infinite ease-in-out;
+      }
+
+      .return-wrapper {
+        margin-top: 2.5rem;
+      }
+
+      .return-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.8rem 1.6rem;
+        border-radius: 999px;
+        text-decoration: none;
+        color: #f8fafc;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.32), rgba(0, 245, 255, 0.18));
+        border: 1px solid rgba(0, 245, 255, 0.5);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 15px rgba(0, 245, 255, 0.18);
+        backdrop-filter: blur(12px);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 0.3s ease,
+                    border-color 0.3s ease,
+                    background 0.3s ease;
+      }
+
+      .return-btn:hover {
+        transform: translateY(-3px);
+        border-color: #00f5ff;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(0, 245, 255, 0.32));
+        box-shadow: 0 10px 28px rgba(0, 245, 255, 0.38);
+        color: #ffffff;
+      }
+
+      .return-arrow {
+        color: #00f5ff;
+        font-size: 1.1rem;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .return-btn:hover .return-arrow {
+        transform: translateX(-4px);
+      }
     </style>
   </head>
   <body>
     <main>
-      <script>
-        const theme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-      </script>
       <h1>404 – Page Not Found</h1>
       <p>Even Nova couldn’t locate that particle in the cosmos.</p>
       <img src="/NovaC.png" alt="Nova the Neutrino" class="nova-img" />
-      <p>
-        <a href="/">Return to The Galactic Gateway</a>
-      </p>
+      <div class="return-wrapper">
+        <a href="/" class="return-btn">
+          <span class="return-arrow">←</span>
+          <span>Return to The Galactic Gateway</span>
+        </a>
+      </div>
     </main>
     <Footer />
   </body>

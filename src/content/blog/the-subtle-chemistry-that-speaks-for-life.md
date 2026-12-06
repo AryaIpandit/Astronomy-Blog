@@ -9,11 +9,11 @@ image: '/BlogImages/Metabolic-Fractionation/mf.png'
 
 # The Subtle Chemistry That Speaks for Life
 
-When we think about life leaving traces behind, we usually imagine fossils, bones, or maybe chemical residues. But life also leaves something subtler, a kind of _atomic accent_. This accent comes from the way living organisms handle isotopes, the slightly different versions of the same element.
+When we think about life leaving traces behind, we usually imagine fossils, bones, or maybe chemical residues. But life also leaves something subtler, a kind of atomic accent. This accent comes from the way living organisms handle isotopes, the slightly different versions of the same element.
 
 At first glance, isotopes don’t seem like a big deal. Carbon is carbon, right? But here’s the twist: carbon can come as $^{12}C$ or $^{13}C$, nitrogen as $^{14}N$ or $^{15}N$, sulphur as $^{32}S$ or $^{34}S$. The only difference is the number of neutrons in the nucleus. That tiny difference changes the atom’s mass, and mass changes how bonds vibrate and break. Suddenly, the “same” element isn’t treated equally in chemical reactions.
 
-Life, being opportunistic, takes advantage of this. It tends to use the lighter isotopes because they’re easier to work with — the bonds snap more easily and the reactions run faster. Over time, this preference leaves behind a measurable imbalance in isotope ratios. That imbalance is what scientists call **metabolic fractionation**. And the reason it’s so exciting is that it’s not random: it’s a signature of life’s activity, written into the chemistry of the planet.
+Life, being opportunistic, takes advantage of this. It tends to use the lighter isotopes because they’re easier to work with — the bonds snap more easily and the reactions run faster. Over time, this preference leaves behind a measurable imbalance in isotope ratios. That imbalance is what scientists call metabolic fractionation. And the reason it’s so exciting is that it’s not random: it’s a signature of life’s activity, written into the chemistry of the planet.
 ## From Atoms to Enzymes
 
 Let’s zoom in. Imagine two carbon atoms: one $^{12}C$, one $^{13}C$. Both can form a bond with hydrogen, but the $^{12}C–H$ bond vibrates a little faster, like a thinner guitar string. That vibration makes it easier to break. Now put those atoms into a living cell. Enzymes, the molecular machines that drive metabolism, are designed to speed up reactions. But they’re not neutral. They “prefer” the lighter isotope because it reacts more quickly.
@@ -69,9 +69,5 @@ ___
 <style>
   .theme-img {
     content: url("/BlogImages/Metabolic-Fractionation/light.png");
-  }
-
-  html[data-theme="dark"] .theme-img {
-    content: url("/BlogImages/Metabolic-Fractionation/dark.png");
   }
 </style>
