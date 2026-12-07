@@ -133,6 +133,121 @@ const bannerImage = heroImage || image;
 				letter-spacing: 0.02em;
 				font-style: italic;
 			}
+
+			/* Make all post images clickable with a subtle cosmic hover lift */
+		``.prose img,
+		.hero-image img {
+		cursor: zoom-in;
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+		.prose img:hover {
+		transform: scale(1.015);
+		}
+
+		.nova-lightbox {
+			position: fixed;
+			inset: 0;
+			z-index: 10000;
+			background: rgba(6, 8, 16, 0.85);
+			backdrop-filter: blur(18px);
+			-webkit-backdrop-filter: blur(18px);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 2rem;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+						visibility 0.28s;
+			cursor: zoom-out;
+		}
+
+		.nova-lightbox.active {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		.lightbox-content {
+			max-width: 92vw;
+			max-height: 88vh;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			transform: scale(0.94) translateY(10px);
+			transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+			cursor: default;
+		}
+
+		.nova-lightbox.active .lightbox-content {
+			transform: scale(1) translateY(0);
+		}
+
+		#lightbox-img {
+			max-width: 100%;
+			max-height: 78vh;
+			width: auto;
+			height: auto;
+			object-fit: contain;
+			border-radius: 16px;
+			border: 1px solid rgba(0, 245, 255, 0.45);
+			box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(139, 92, 246, 0.25);
+		}
+
+		.lightbox-caption {
+			margin-top: 0.9rem;
+			font-size: 0.92rem;
+			color: #e2e8f0;
+			text-align: center;
+			max-width: 720px;
+			line-height: 1.5;
+			font-style: italic;
+		}
+
+		.lightbox-caption:empty {
+			display: none;
+		}
+
+		.lightbox-close {
+			position: absolute;
+			top: 1.5rem;
+			right: 1.75rem;
+			width: 42px;
+			height: 42px;
+			border-radius: 50%;
+			background: rgba(15, 17, 28, 0.8);
+			border: 1px solid rgba(0, 245, 255, 0.45);
+			color: #00f5ff;
+			font-size: 1.6rem;
+			line-height: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			box-shadow: 0 0 14px rgba(0, 245, 255, 0.25);
+			transition: transform 0.2s ease, background 0.2s ease;
+		}
+
+		.lightbox-close:hover {
+			transform: scale(1.1);
+			background: rgba(0, 245, 255, 0.15);
+		}
+
+		.hero-image img,
+		.prose :global(img) {
+			cursor: zoom-in !important;
+			border-radius: 12px;
+			transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+						box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+						filter 0.3s ease;
+		}
+
+		.hero-image img:hover,
+		.prose :global(img:hover) {
+			transform: scale(1.03) translateY(-2px);
+			box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 245, 255, 0.35);
+			filter: brightness(1.05);
+		}
 		</style>
 	</head>
 
@@ -219,5 +334,65 @@ const bannerImage = heroImage || image;
 			window.addEventListener("resize", updateProgress);
 			updateProgress();
 		</script>
+		<script>
+			document.addEventListener("astro:page-load", () => {
+				const lightbox = document.getElementById("nova-lightbox");
+				const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
+				const lightboxCaption = document.getElementById("lightbox-caption");
+
+				if (!lightbox || !lightboxImg || !lightboxCaption) return;
+
+				const articleImages = document.querySelectorAll<HTMLImageElement>(".hero-image img, .prose img");
+
+				articleImages.forEach((img) => {
+				img.addEventListener("click", () => {
+					const computedContent = getComputedStyle(img).content;
+					const urlMatch = computedContent && computedContent.match(/url\(["']?([^"']*)["']?\)/);
+					lightboxImg.src = (urlMatch && urlMatch[1]) ? urlMatch[1] : img.src;
+					lightboxImg.alt = img.alt || "";
+
+					// Automatically look for a <figcaption> inside a parent <figure>, otherwise use alt text
+					const figure = img.closest("figure");
+					const figcaption = figure ? figure.querySelector("figcaption") : null;
+					if (figcaption && figcaption.textContent) {
+					lightboxCaption.textContent = figcaption.textContent.trim();
+					} else if (img.alt && img.alt.toLowerCase() !== "main" && img.alt.toLowerCase() !== "theme image") {
+					lightboxCaption.textContent = img.alt;
+					} else {
+					lightboxCaption.textContent = "";
+					}
+
+					lightbox.classList.add("active");
+					lightbox.setAttribute("aria-hidden", "false");
+					document.body.style.overflow = "hidden";
+				});
+				});
+
+				const closeLightbox = () => {
+				lightbox.classList.remove("active");
+				lightbox.setAttribute("aria-hidden", "true");
+				document.body.style.overflow = "";
+				};
+
+				lightbox.addEventListener("click", (e) => {
+				if (e.target !== lightboxImg && e.target !== lightboxCaption) {
+					closeLightbox();
+				}
+				});
+
+				document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape" && lightbox.classList.contains("active")) {
+					closeLightbox();
+				}
+				});
+			});
+			</script>
+		<div id="nova-lightbox" class="nova-lightbox" aria-hidden="true">
+			<button class="lightbox-close" aria-label="Close image">&times;</button>
+			<div class="lightbox-content">
+				<img id="lightbox-img" src="" alt="" />
+				<p id="lightbox-caption" class="lightbox-caption"></p>
+			</div>
+		</div>
 	</body>
 </html>

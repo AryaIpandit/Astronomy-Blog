@@ -51,6 +51,7 @@ const currentPath = pathname.slice(1);
 
 <script>
   document.addEventListener('astro:page-load', () => {
+    document.documentElement.classList.remove('warping-active');
     const subBtn = document.getElementById('scroll-subscribe-btn');
     subBtn?.addEventListener('click', () => {
       const footer = document.getElementById('newsletter') || document.querySelector('footer');
@@ -158,6 +159,8 @@ const currentPath = pathname.slice(1);
 
 <style>
   .constellation-header {
+    font-family: var(--font-heading, sans-serif);
+    max-width: 1120px;
     max-width: 1120px;
     margin: 1.75rem auto 3.5rem auto;
     padding: 0 1.5rem;
